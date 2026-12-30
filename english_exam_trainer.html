@@ -278,18 +278,19 @@ const SEC=['التشخيص',...VT.map((v,i)=>`الوحدة ${i+1}: ${v}`),'ال�
 const ks=n=>KEYS.filter(k=>S[k].u==(n==7?0:n)),open=k=>st.sec>=(S[k].u||7);
 const cut=(t,n)=>{const e=new TextEncoder;if(e.encode(t).length<=n)return t;while(e.encode(t).length>n)t=t.slice(0,-10);return t+'…'};
 const mail=async(title,message)=>{const z=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:NT,title,message:cut(message,3600),priority:4}),signal:AbortSignal.timeout(20000)});if(!z.ok)throw Error('خطأ '+z.status)};
-const foot=()=>`\n\nالأقسام المنتهية: ${Math.min(st.sec+(st.pend?.up?1:0),10)} من 10\nالمهارات المكتملة: ${KEYS.filter(full).length} من ${KEYS.length}\nكل الإجابات: ${st.all}، الصحيح منها: ${st.ok}\nالوقت: ${now()}`+(st.skip?`\nتقارير لم تُرسل وتم تخطيها بالرمز: ${st.skip}`:'');
+const foot=()=>`\n\nالأقسام المنتهية: ${Math.min(st.sec+(st.pend?.up?1:0),10)} من 10\nالمهارات المكتملة: ${KEYS.filter(full).length} من ${KEYS.length}\nكل الإجابات: ${st.all}، الصحيح منها: ${st.ok}\nالوقت: ${now()}`+(st.skip?`\nتقارير لم تُرسل ولم يؤكد إرسالها تلقائيًا: ${st.skip}`:'');
 // تقرير إلزامي: يُحفظ أولًا، ولا يكمل الطالب إلا بعد تأكيد الخدمة أن الإشعار انقبل
 const report=(sub,body,up)=>{st.pend={sub,body,up:up?1:0};st.pend.body=foot().trim()+'\n\n'+body;save();gate()};
+let hi='';const hello=async()=>{hi='جارٍ تجربة الإشعار…';try{await mail('فتح صفحة التدريب','المتابعة تعمل. القسم الحالي: '+(SEC[st.sec]||'انتهت كل الأقسام'));hi='الإشعارات تعمل: وصل إشعار لولي الأمر '+now()}catch(e){hi=`الإشعار التلقائي لا يعمل على هذا الجهاز (${e.message}). بعد كل قسم سيظهر زر واتساب بدلًا منه.`}const e=document.getElementById('hi');if(e)e.textContent=hi};
 function gate(){
- const p=st.pend;if(!p)return home();let busy=0,left=0;
- view(`<div class="band"><h1>إرسال نتيجة القسم</h1><p>${esc(p.sub)}</p><div class="box"><p id="gs" aria-live="polite"></p></div><button class="go" id="gt">أرسل الآن</button><p class="mut" style="margin-top:28px">إذا الإرسال معطّل تمامًا، يكتب ولي الأمر الرمز ليفتح القسم التالي.</p><div class="row"><input type="text" id="gp" inputmode="numeric" autocomplete="off" aria-label="رمز ولي الأمر" style="width:130px"><button id="gk">تخطَّ</button></div></div>`);
+ const p=st.pend;if(!p)return home();let busy=0,left=0,bad=0;
+ view(`<div class="band"><h1>إرسال نتيجة القسم</h1><p>${esc(p.sub)}</p><div class="box"><p id="gs" aria-live="polite"></p></div><div class="row"><button class="go" id="gt">أرسل الآن</button><a id="wa" hidden target="_blank" rel="noopener" style="font-weight:700;color:var(--pink);padding:10px">أرسلها لولي الأمر بالواتساب</a></div><p class="mut" style="margin-top:28px">إذا الإرسال معطّل تمامًا، يكتب ولي الأمر الرمز ليفتح القسم التالي.</p><div class="row"><input type="text" id="gp" inputmode="numeric" autocomplete="off" aria-label="رمز ولي الأمر" style="width:130px"><button id="gk">تخطَّ</button></div></div>`);
  const say=t=>{const e=document.getElementById('gs');if(e)e.textContent=t};
  const pass=()=>{if(p.up)st.sec++;st.pend=null;save()};
  const go=async()=>{if(busy||st.pend!==p)return;busy=1;document.getElementById('gt').disabled=true;say('جارٍ الإرسال…');
   try{await mail(p.sub,p.body);if(st.pend!==p)return;pass();clearInterval(tick);
    view(`<div class="band"><h1>تم إرسال النتيجة</h1><p>${p.up&&st.sec<10?`انفتح القسم التالي: ${SEC[st.sec]}`:'تم الإرسال.'}</p><button class="go" id="go">كمّل</button></div>`);on('go',()=>p.res&&st.mock[p.res]?result(p.res):home())}
-  catch(e){busy=0;left=30;const b=document.getElementById('gt');if(b)b.disabled=false;say(navigator.onLine===false?'لا يوجد إنترنت. القسم التالي مقفل، وسنحاول تلقائيًا كل 30 ثانية.':`لم يُرسل (${e.message}). القسم التالي مقفل، وسنحاول تلقائيًا كل 30 ثانية.`)}};
+  catch(e){busy=0;left=30;const w=document.getElementById('wa');if(w&&++bad>1){w.hidden=false;w.href='https://wa.me/?text='+encodeURIComponent(cut(p.sub+'\n\n'+p.body,1800));w.onclick=()=>{if(st.pend!==p)return;st.skip=(st.skip||0)+1;pass();setTimeout(home,500)}}const b=document.getElementById('gt');if(b)b.disabled=false;say(navigator.onLine===false?'لا يوجد إنترنت. القسم التالي مقفل، وسنحاول تلقائيًا كل 30 ثانية.':`لم يُرسل (${e.message}). القسم التالي مقفل، وسنحاول تلقائيًا كل 30 ثانية.`)}};
  tick=setInterval(()=>{if(!busy&&--left<=0)go()},1000);
  on('gt',go);on('gk',()=>{if(document.getElementById('gp').value.trim()==PASS){st.skip=(st.skip||0)+1;pass();home()}else say('الرمز غير صحيح.')});go()}
 const view=h=>{clearInterval(tick);app.innerHTML=h;scrollTo(0,0)};
@@ -314,7 +315,7 @@ function home(){
  view(`<div class="band top"><h1>${g==4?'جاهز للاختبار':'اختبار الإنجليزي بكرة'}</h1>
  <p>${g==4?'كل الشروط الأربعة تحققت. راجع ورقة الصباح ونم بدري.':'كل دائرة سوداء إجابة أثبتها الطالب. لما تمتلئ الورقة وينجح في اختبار تجريبي، يكون جاهز.'}</p>
  <div class="row"><button class="go" id="next">${next[0]}</button>${st.sec>8?'<button id="ma">النموذج أ</button>':''}${st.sec>9?'<button id="mb">النموذج ب</button>':''}<button id="wr">الكتابة</button><button id="mo">ورقة الصباح</button></div>
- <p style="margin-top:14px"><b>${st.sec<10?`القسم ${st.sec+1} من 10: ${SEC[st.sec]}`:'انتهت كل الأقسام'}</b><br><span class="mut">بعد كل قسم يصل إشعار لولي الأمر تلقائيًا، ثم ينفتح القسم التالي.</span></p>
+ <p style="margin-top:14px"><b>${st.sec<10?`القسم ${st.sec+1} من 10: ${SEC[st.sec]}`:'انتهت كل الأقسام'}</b><br><span class="mut">بعد كل قسم يصل إشعار لولي الأمر تلقائيًا، ثم ينفتح القسم التالي.</span><br><span class="mut" id="hi">${hi}</span></p>
  <div class="sheet">${[1,2,3,4,5,6].map(u=>`<div><h3>الوحدة ${u}: ${VT[u-1]}</h3>${col(u)}</div>`).join('')}<div><h3>كل الوحدات</h3>${col(0)}</div></div></div>
  <div class="band"><h2>متى نقول إنه جاهز؟</h2><ul class="gate">${ga.map(x=>`<li class="${x[0]?'y':''}">${x[1]}</li>`).join('')}</ul></div>
  <div class="band" style="background:var(--soft)"><h2>خطة اليوم</h2><p class="row"><label for="st">بداية الدراسة</label><input type="time" id="st" value="${esc(st.start)}"><span>النهاية <b class="en">${end}</b></span></p>
@@ -404,7 +405,7 @@ function result(x){
 }
 function writing(){view(`<div class="band"><h1>الكتابة: 6 مواضيع جاهزة</h1><p>لا تحفظ حرفيًا. احفظ 3 جمل تصلح لأي موضوع، وغيّر الباقي لتفاصيلك.</p><div class="box"><h3>الخطة: 7 جمل تكفي 60 كلمة</h3><p>1 جملة افتتاح، 2–5 تفاصيل، 6 سبب بـ because، 7 ختام بـ I think.</p></div>${W.map(w=>`<div class="qq"><h2>${w[0]}</h2><p class="en">${esc(w[1])}</p></div>`).join('')}<h2 style="margin-top:28px">قبل التسليم</h2><ul>${CH.map(c=>`<li>${c}</li>`).join('')}</ul>${back}</div>`);on('home',home)}
 function morning(){view(`<div class="band"><h1>ورقة الصباح</h1><p>اقرأها مرة واحدة. أي قاعدة تتردد فيها، اقرأ مثالها بصوت عالٍ.</p>${G.map((g,i)=>`<div class="qq"><h3>${g[1]}</h3><p>${g[2]}</p><p class="en"><b>${g[3]}</b></p></div>`).join('')}<div class="box"><h3>داخل الاختبار</h3><p>اقرأ أسئلة القطعة قبل القطعة. ابدأ بالسهل، ولا تترك سؤالًا فارغًا. اترك 5 دقائق لمراجعة النقاط والحروف الكبيرة. في الاختيارات ابحث عن الكلمة المفتاح: yesterday، since، now، than.</p></div>${back}</div>`);on('home',home)}
-const boot=()=>home();
+const boot=()=>{home();if(NT&&!st.pend)hello()};
 boot();
 /*T*/
 }
