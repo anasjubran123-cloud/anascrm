@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جاهز لاختبار الإنجليزي</title>
-<meta name="claude:search" content="Arabic exam-eve trainer for third-intermediate English (Super Goal 3, units 1 to 6). A student takes a diagnostic, drills weak grammar, vocabulary and spelling, writes a paragraph and sits two 40-mark mock papers. It looks like a pink bubble answer sheet that fills in as skills are proven. Each finished section sends a phone notification before the next one unlocks. Also a study plan, revision checklist or English quiz.">
+<meta name="claude:search" content="Arabic exam-eve trainer for third-intermediate English (Super Goal 3, units 1 to 6). A student takes a diagnostic, drills weak grammar, vocabulary and spelling, writes a paragraph and sits two 40-mark mock papers. It looks like a pink bubble answer sheet that fills in as skills are proven. Each finished section emails a report before the next one unlocks. Also a study plan, revision checklist or English quiz.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -270,18 +270,19 @@ const wc=t=>(t.match(/[A-Za-z0-9']+/g)||[]).length;
 const mtot=m=>m.auto+(m.w||[]).filter(Boolean).length;
 const best=()=>['A','B'].map(x=>st.mock[x]).filter(m=>m&&m.done&&m.w).sort((a,b)=>b.at-a.at)[0];
 let tick;
-// قناة ntfy تأتي من آخر الرابط (#eng-...) ولا تُكتب في المستودع
-const PASS='7316';let NT=(location.hash.match(/^#(eng-[a-z0-9]{10})$/)||[])[1]||'';
-try{if(NT)localStorage.setItem(KEY+'-nt',NT);else NT=localStorage.getItem(KEY+'-nt')||''}catch(e){}
+// إيميل ولي الأمر يأتي من آخر الرابط (#to=...) ولا يُكتب في المستودع
+const PASS='7316';let NT=(decodeURIComponent(location.hash).match(/^#to=([^\s@]+@[^\s@]+\.[a-z]+)$/i)||[])[1]||'';
+try{if(NT)localStorage.setItem(KEY+'-to',NT);else NT=localStorage.getItem(KEY+'-to')||''}catch(e){}
 st.sec??=0;st.ok??=0;st.all??=0;
 const SEC=['التشخيص',...VT.map((v,i)=>`الوحدة ${i+1}: ${v}`),'الإملاء وفهم القطعة','النموذج أ','النموذج ب'];
 const ks=n=>KEYS.filter(k=>S[k].u==(n==7?0:n)),open=k=>st.sec>=(S[k].u||7);
 const cut=(t,n)=>{const e=new TextEncoder;if(e.encode(t).length<=n)return t;while(e.encode(t).length>n)t=t.slice(0,-10);return t+'…'};
-const mail=async(title,message)=>{const z=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:NT,title,message:cut(message,3600),priority:4}),signal:AbortSignal.timeout(20000)});if(!z.ok)throw Error('خطأ '+z.status)};
+const mail=async(title,message)=>{const z=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(NT),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'متابعة الإنجليزي: '+title,_template:'box',_captcha:'false','النتيجة':cut(message,12000)}),signal:AbortSignal.timeout(25000)});const j=await z.json().catch(()=>({}));
+ if(z.ok&&String(j.success)=='true')return;throw Error(/activat/i.test(j.message||'')?'يحتاج تفعيل: افتح إيميل FormSubmit واضغط Activate':String(j.message||'خطأ '+z.status).slice(0,120))};
 const foot=()=>`\n\nالأقسام المنتهية: ${Math.min(st.sec+(st.pend?.up?1:0),10)} من 10\nالمهارات المكتملة: ${KEYS.filter(full).length} من ${KEYS.length}\nكل الإجابات: ${st.all}، الصحيح منها: ${st.ok}\nالوقت: ${now()}`+(st.skip?`\nتقارير لم تُرسل ولم يؤكد إرسالها تلقائيًا: ${st.skip}`:'');
-// تقرير إلزامي: يُحفظ أولًا، ولا يكمل الطالب إلا بعد تأكيد الخدمة أن الإشعار انقبل
+// تقرير إلزامي: يُحفظ أولًا، ولا يكمل الطالب إلا بعد تأكيد الخدمة أن الإيميل انقبل
 const report=(sub,body,up)=>{st.pend={sub,body,up:up?1:0};st.pend.body=foot().trim()+'\n\n'+body;save();gate()};
-let hi='';const hello=async()=>{hi='جارٍ تجربة الإشعار…';try{await mail('فتح صفحة التدريب','المتابعة تعمل. القسم الحالي: '+(SEC[st.sec]||'انتهت كل الأقسام'));hi='الإشعارات تعمل: وصل إشعار لولي الأمر '+now()}catch(e){hi=`الإشعار التلقائي لا يعمل على هذا الجهاز (${e.message}). بعد كل قسم سيظهر زر واتساب بدلًا منه.`}const e=document.getElementById('hi');if(e)e.textContent=hi};
+let hi='';const hello=async()=>{if(st.hi==NT){hi='الإيميل التلقائي مفعّل';const e=document.getElementById('hi');if(e)e.textContent=hi;return}hi='جارٍ تجربة الإيميل…';try{await mail('فتح صفحة التدريب','المتابعة تعمل. القسم الحالي: '+(SEC[st.sec]||'انتهت كل الأقسام'));st.hi=NT;save();hi='الإيميل التلقائي يعمل: أُرسل إيميل لولي الأمر '+now()}catch(e){hi=`الإيميل التلقائي لم يُرسل (${e.message}). بعد حلّها حدّث الصفحة.`}const e=document.getElementById('hi');if(e)e.textContent=hi};
 function gate(){
  const p=st.pend;if(!p)return home();let busy=0,left=0,bad=0;
  view(`<div class="band"><h1>إرسال نتيجة القسم</h1><p>${esc(p.sub)}</p><div class="box"><p id="gs" aria-live="polite"></p></div><div class="row"><button class="go" id="gt">أرسل الآن</button><a id="wa" hidden target="_blank" rel="noopener" style="font-weight:700;color:var(--pink);padding:10px">أرسلها لولي الأمر بالواتساب</a></div><p class="mut" style="margin-top:28px">إذا الإرسال معطّل تمامًا، يكتب ولي الأمر الرمز ليفتح القسم التالي.</p><div class="row"><input type="text" id="gp" inputmode="numeric" autocomplete="off" aria-label="رمز ولي الأمر" style="width:130px"><button id="gk">تخطَّ</button></div></div>`);
@@ -298,7 +299,7 @@ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
 const back='<button id="home">الرجوع للرئيسية</button>';
 
 function home(){
- if(!NT)return view('<div class="band"><h1>الرابط ناقص</h1><p>افتح الرابط الكامل الذي أرسله ولي الأمر، وينتهي بـ <b class="en">#eng-…</b></p></div>');
+ if(!NT)return view('<div class="band"><h1>الرابط ناقص</h1><p>افتح الرابط الكامل الذي أرسله ولي الأمر، وينتهي بـ <b class="en">#to=…</b></p></div>');
  if(st.pend)return gate();
  const cur=ks(st.sec).filter(k=>!full(k)).sort((a,b)=>pr(a)-pr(b))[0];
  if(st.sec>0&&st.sec<8&&!cur)return finish();
@@ -315,7 +316,7 @@ function home(){
  view(`<div class="band top"><h1>${g==4?'جاهز للاختبار':'اختبار الإنجليزي بكرة'}</h1>
  <p>${g==4?'كل الشروط الأربعة تحققت. راجع ورقة الصباح ونم بدري.':'كل دائرة سوداء إجابة أثبتها الطالب. لما تمتلئ الورقة وينجح في اختبار تجريبي، يكون جاهز.'}</p>
  <div class="row"><button class="go" id="next">${next[0]}</button>${st.sec>8?'<button id="ma">النموذج أ</button>':''}${st.sec>9?'<button id="mb">النموذج ب</button>':''}<button id="wr">الكتابة</button><button id="mo">ورقة الصباح</button></div>
- <p style="margin-top:14px"><b>${st.sec<10?`القسم ${st.sec+1} من 10: ${SEC[st.sec]}`:'انتهت كل الأقسام'}</b><br><span class="mut">بعد كل قسم يصل إشعار لولي الأمر تلقائيًا، ثم ينفتح القسم التالي.</span><br><span class="mut" id="hi">${hi}</span></p>
+ <p style="margin-top:14px"><b>${st.sec<10?`القسم ${st.sec+1} من 10: ${SEC[st.sec]}`:'انتهت كل الأقسام'}</b><br><span class="mut">بعد كل قسم يصل إيميل لولي الأمر تلقائيًا، ثم ينفتح القسم التالي.</span><br><span class="mut" id="hi">${hi}</span></p>
  <div class="sheet">${[1,2,3,4,5,6].map(u=>`<div><h3>الوحدة ${u}: ${VT[u-1]}</h3>${col(u)}</div>`).join('')}<div><h3>كل الوحدات</h3>${col(0)}</div></div></div>
  <div class="band"><h2>متى نقول إنه جاهز؟</h2><ul class="gate">${ga.map(x=>`<li class="${x[0]?'y':''}">${x[1]}</li>`).join('')}</ul></div>
  <div class="band" style="background:var(--soft)"><h2>خطة اليوم</h2><p class="row"><label for="st">بداية الدراسة</label><input type="time" id="st" value="${esc(st.start)}"><span>النهاية <b class="en">${end}</b></span></p>
