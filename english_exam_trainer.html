@@ -270,8 +270,9 @@ const wc=t=>(t.match(/[A-Za-z0-9']+/g)||[]).length;
 const mtot=m=>m.auto+(m.w||[]).filter(Boolean).length;
 const best=()=>['A','B'].map(x=>st.mock[x]).filter(m=>m&&m.done&&m.w).sort((a,b)=>b.at-a.at)[0];
 let tick;
-// الإشعار التلقائي: NT اسم قناة ntfy السري، فارغ في المستودع
-const NT='',PASS='7316';
+// قناة ntfy تأتي من آخر الرابط (#eng-...) ولا تُكتب في المستودع
+const PASS='7316';let NT=(location.hash.match(/^#(eng-[a-z0-9]{10})$/)||[])[1]||'';
+try{if(NT)localStorage.setItem(KEY+'-nt',NT);else NT=localStorage.getItem(KEY+'-nt')||''}catch(e){}
 st.sec??=0;st.ok??=0;st.all??=0;
 const SEC=['التشخيص',...VT.map((v,i)=>`الوحدة ${i+1}: ${v}`),'الإملاء وفهم القطعة','النموذج أ','النموذج ب'];
 const ks=n=>KEYS.filter(k=>S[k].u==(n==7?0:n)),open=k=>st.sec>=(S[k].u||7);
@@ -296,6 +297,7 @@ const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
 const back='<button id="home">الرجوع للرئيسية</button>';
 
 function home(){
+ if(!NT)return view('<div class="band"><h1>الرابط ناقص</h1><p>افتح الرابط الكامل الذي أرسله ولي الأمر، وينتهي بـ <b class="en">#eng-…</b></p></div>');
  if(st.pend)return gate();
  const cur=ks(st.sec).filter(k=>!full(k)).sort((a,b)=>pr(a)-pr(b))[0];
  if(st.sec>0&&st.sec<8&&!cur)return finish();
