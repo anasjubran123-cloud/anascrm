@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>جاهز لاختبار الإنجليزي</title>
-<meta name="claude:search" content="Arabic exam-eve trainer for third-intermediate English (Super Goal 3, units 1 to 6). A student takes a diagnostic, drills weak grammar, vocabulary and spelling, writes a paragraph and sits two 40-mark mock papers. It looks like a pink bubble answer sheet that fills in as skills are proven. Also a study plan, revision checklist or English quiz.">
+<meta name="claude:search" content="Arabic exam-eve trainer for third-intermediate English (Super Goal 3, units 1 to 6). A student takes a diagnostic, drills weak grammar, vocabulary and spelling, writes a paragraph and sits two 40-mark mock papers. It looks like a pink bubble answer sheet that fills in as skills are proven. A parent view shows live progress and grades the paragraph. Also a study plan, revision checklist or English quiz.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -261,7 +261,7 @@ const sq=w=>({k:'sp',t:1,q:w[1],h:w[0][0]+' _'.repeat(w[0].length-1),a:w[0]});
 const app=document.getElementById('app'),KEY='eng3m-v1';
 let st={s:{},diag:0,start:null,mock:{},log:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}push()};
 const pr=k=>Math.min(1,(st.s[k]||0)/S[k].need),full=k=>pr(k)>=1;
 const mark=(k,ok,d)=>{st.s[k]=ok?(d?Math.ceil(S[k].need*.6):(st.s[k]||0)+1):0;save()};
 const bub=k=>{const n=Math.floor(pr(k)*3+.001);return`<span class="bb" role="img" aria-label="${n} من 3">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`};
@@ -269,12 +269,23 @@ const two=n=>String(n).padStart(2,'0'),now=()=>{const d=new Date;return two(d.ge
 const wc=t=>(t.match(/[A-Za-z0-9']+/g)||[]).length;
 const mtot=m=>m.auto+(m.w||[]).filter(Boolean).length;
 const best=()=>['A','B'].map(x=>st.mock[x]).filter(m=>m&&m.done&&m.w).sort((a,b)=>b.at-a.at)[0];
-let run=null,tick;
+let tick,scr='';
+// متابعة ولي الأمر: كل جهاز يكتب ملخصه في مستند واحد، ولا يُكتب شيء قبل أول إجابة
+let db=null,dev='',busy=0,dirty=0,timer=0,sync='',stop=null;
+try{dev=localStorage.getItem(KEY+'-dev')||'';if(!dev){dev='d'+Math.random().toString(36).slice(2,12);localStorage.setItem(KEY+'-dev',dev)}}catch(e){dev='d'+Math.random().toString(36).slice(2,12)}
+const label=()=>{const e=document.getElementById('sy');if(e)e.textContent=sync};
+const sum=()=>{const c=x=>{const m=st.mock[x];return!m?null:m.done?{done:true,at:m.at,auto:m.auto,min:m.min,w:m.w||null,txt:m.txt.slice(0,4000),topic:W[m.topic][0],bad:m.Q.filter(q=>!q.ok).map(q=>({n:S[q.k].n,q:q.q,a:q.a,y:m.ans[m.Q.indexOf(q)]||''}))}:{done:false,n:Object.keys(m.ans).length}};
+ return{at:Date.now(),act:st.act||'',diag:st.diag?(st.dr||'تم'):'',ok:st.ok||0,all:st.all||0,p:Object.fromEntries(KEYS.map(k=>[k,Math.round(pr(k)*100)])),A:c('A'),B:c('B'),log:st.log.slice(-40)}};
+const push=()=>{if(!db||!st.act||location.hash=='#follow')return;dirty=1;if(!timer&&!busy)timer=setTimeout(flush,4000)};
+async function flush(){timer=0;if(busy||!dirty)return;busy=1;dirty=0;try{await db.doc('progress/'+dev).set(sum());sync='المتابعة تعمل: آخر حفظ '+now()}catch(e){dirty=1;sync='المتابعة لا تعمل: هذا الحساب لا يملك صلاحية الحفظ، أو انقطع الاتصال'}busy=0;label();if(dirty&&!timer)timer=setTimeout(flush,sync.includes('لا تعمل')?30000:4000)}
+const act=(t,log)=>{st.act=t;if(log)st.log=[...st.log,{t:Date.now(),x:t}].slice(-60);save()};
 const view=h=>{clearInterval(tick);app.innerHTML=h;scrollTo(0,0)};
 const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
 const back='<button id="home">الرجوع للرئيسية</button>';
 
 function home(){
+ if(location.hash=='#follow')return follow();
+ scr='home';
  const done=KEYS.filter(full).length,b=best();
  const ga=[[st.diag,'أنهى الاختبار التشخيصي'],[done===KEYS.length,`كل المهارات مكتملة (${done} من ${KEYS.length})`],[b&&mtot(b)>=36,'36 من 40 أو أكثر في آخر اختبار تجريبي'+(b?` (الآن ${mtot(b)})`:'')],[b&&b.w.filter(Boolean).length>=5,'5 من 6 أو أكثر في الكتابة']];
  const g=ga.filter(x=>x[0]).length;
@@ -287,22 +298,23 @@ function home(){
  const col=u=>KEYS.filter(k=>S[k].u==u).map(k=>`<button class="sk" data-k="${k}"><span>${S[k].n}</span>${bub(k)}</button>`).join('');
  view(`<div class="band top"><h1>${g==4?'جاهز للاختبار':'اختبار الإنجليزي بكرة'}</h1>
  <p>${g==4?'كل الشروط الأربعة تحققت. راجع ورقة الصباح ونم بدري.':'كل دائرة سوداء إجابة أثبتها الطالب. لما تمتلئ الورقة وينجح في اختبار تجريبي، يكون جاهز.'}</p>
- <div class="row"><button class="go" id="next">${next[0]}</button>${st.diag?'<button id="ma">النموذج أ</button><button id="mb">النموذج ب</button>':''}<button id="wr">الكتابة</button><button id="mo">ورقة الصباح</button></div>
+ <div class="row"><button class="go" id="next">${next[0]}</button>${st.diag?'<button id="ma">النموذج أ</button><button id="mb">النموذج ب</button>':''}<button id="wr">الكتابة</button><button id="mo">ورقة الصباح</button>${db?'<button id="fo">متابعة ولي الأمر</button>':''}</div><p class="mut" id="sy" style="margin:12px 0 0">${sync}</p>
  <div class="sheet">${[1,2,3,4,5,6].map(u=>`<div><h3>الوحدة ${u}: ${VT[u-1]}</h3>${col(u)}</div>`).join('')}<div><h3>كل الوحدات</h3>${col(0)}</div></div></div>
  <div class="band"><h2>متى نقول إنه جاهز؟</h2><ul class="gate">${ga.map(x=>`<li class="${x[0]?'y':''}">${x[1]}</li>`).join('')}</ul></div>
  <div class="band" style="background:var(--soft)"><h2>خطة اليوم</h2><p class="row"><label for="st">بداية الدراسة</label><input type="time" id="st" value="${esc(st.start)}"><span>النهاية <b class="en">${end}</b></span></p>
  ${late?'<p><b>الخطة تتجاوز 10 مساءً.</b> احذف النموذج ب واختصر الراحة. النوم أهم من نموذج إضافي.</p>':''}
  <ol class="plan">${li}<li><b class="t">الصبح</b><div><b>ورقة الصباح</b> <span class="mut">20 دقيقة</span><br>فطور، ومراجعة القواعد فقط بدون شيء جديد. قلمان رصاص وممحاة وقلم أزرق.</div></li></ol></div>
  <div class="band"><h2>قبل ما تعتمد عليها</h2><p>المحتوى مبني على قواعد Super Goal 3 للوحدات 1 إلى 6. الأسئلة من تأليفنا وليست أسئلة الوزارة. الكلمات مختارة حسب موضوع كل وحدة، فقارنها بقائمة Vocabulary في الكتاب، خصوصًا الوحدتين 5 و6.</p><p>توزيع الـ40 درجة تقريبي على نمط نماذج مركزية سابقة من مناطق أخرى.</p><button id="rs">مسح التقدم</button> <span id="rm" class="mut"></span></div>`);
- on('next',next[1]);on('ma',()=>mock('A'));on('mb',()=>mock('B'));on('wr',writing);on('mo',morning);
+ on('next',next[1]);on('fo',()=>{location.hash='follow'});on('ma',()=>mock('A'));on('mb',()=>mock('B'));on('wr',writing);on('mo',morning);
  document.getElementById('st').onchange=e=>{if(e.target.value){st.start=e.target.value;save();home()}};
- let sure=0;on('rs',()=>{if(sure++){st={s:{},diag:0,start:null,mock:{},log:[]};save();home()}else document.getElementById('rm').textContent='اضغط مرة ثانية للتأكيد. سيُحذف كل شيء.'});
+ let sure=0;on('rs',()=>{if(sure++){st={s:{},diag:0,start:null,mock:{},log:[]};act('مسح التقدم وبدأ من جديد',1);home()}else document.getElementById('rm').textContent='اضغط مرة ثانية للتأكيد. سيُحذف كل شيء.'});
  app.querySelectorAll('.sk').forEach(b=>b.onclick=()=>skill(b.dataset.k));
 }
 const weak=()=>KEYS.filter(k=>!full(k)).sort((a,b)=>pr(a)-pr(b))[0];
 const rule=k=>S[k].rule?`<div class="box"><p>${S[k].rule}</p><p class="en"><b>${S[k].ex}</b></p></div>`:'';
 const wl=i=>`<div class="w">${V[i].map(w=>`<div><b class="en">${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div>`;
 function skill(k){
+ scr='';
  const s=S[k];
  view(`<div class="band"><h1>${s.n}</h1>${rule(k)}${s.v!=null?wl(s.v):''}${k=='sp'?'<p>يظهر المعنى وأول حرف، واكتب الكلمة كاملة. الكلمات من قوائم الوحدات الست.</p>':''}${k=='rd'?'<p>اقرأ الأسئلة أولًا، ثم القطعة، ثم ارجع للسطر الذي فيه الجواب. لا تجاوب من الذاكرة.</p>':''}
  <p class="mut">تكتمل المهارة بعد ${s.need} إجابات صحيحة متتالية.</p><div class="row"><button class="go" id="go">ابدأ التدريب</button>${back}</div></div>`);
@@ -310,7 +322,7 @@ function skill(k){
 }
 const pool=k=>{const s=S[k];return sh(s.qs?s.qs.slice(0,4):s.v!=null?V[s.v].map((w,i)=>vq(s.v,w,i%2)):k=='sp'?words.map(sq):[...RQ[0],...RQ[1]])};
 function drill(k){if(!k)return home();let q=pool(k);ask({title:S[k].n,k,next:()=>{if(!q.length)q=pool(k);return q.shift()},stop:()=>full(k),end:()=>doneDrill(k)})}
-function doneDrill(k){const w=weak();
+function doneDrill(k){act('أكمل مهارة: '+S[k].n,1);const w=weak();
  view(`<div class="band"><h1>اكتملت: ${S[k].n}</h1><p>${w?`التالي: ${S[w].n}`:'كل المهارات مكتملة. حان وقت الاختبار التجريبي.'}</p><div class="row"><button class="go" id="go">${w?'كمّل':'اختبار تجريبي'}</button>${back}</div></div>`);
  on('go',()=>w?skill(w):mock(st.mock.A?.w?'B':'A'));on('home',home)}
 function diag(){
@@ -318,18 +330,19 @@ function diag(){
  const res={};
  ask({title:'التشخيص',d:1,n:L.length,res,next:()=>L[i++],stop:()=>i>=L.length,end:()=>{
   for(const k in res)mark(k,res[k].every(Boolean),1);
-  st.diag=1;save();const bad=Object.keys(res).filter(k=>!res[k].every(Boolean)),r=Object.values(res).flat().filter(Boolean).length;
+  st.diag=1;const bad=Object.keys(res).filter(k=>!res[k].every(Boolean)),r=Object.values(res).flat().filter(Boolean).length;st.dr=r+'/'+L.length;act('أنهى التشخيص: '+st.dr,1);
   view(`<div class="band"><h1>نتيجة التشخيص</h1><p><span class="big">${r}/${L.length}</span></p>${bad.length?`<h2>نبدأ من هنا</h2><p>${bad.map(k=>S[k].n).join('، ')}</p>`:'<p>ممتاز. باقي تأكيد كل مهارة بسؤال أو أكثر.</p>'}<div class="row"><button class="go" id="go">ابدأ بالأضعف</button>${back}</div></div>`);
   on('go',()=>skill(weak()));on('home',home)}});
 }
 const qh=q=>(q.p!=null?`<div class="box en">${esc(R[q.p][0])}</div>`:'')+(q.t?`<p class="q">اكتب بالإنجليزية: ${q.q} <span class="en" style="display:inline-block">${q.h}</span></p>`:`<p class="q ${q.ar?'':'en'}">${esc(q.q)}</p>`);
 function ask(r){
- let c=0;const step=()=>{const q=r.next();c++;
+ let c=0;scr='';const step=()=>{const q=r.next();c++;
   const O=q.t?0:sh(q.o);
   view(`<div class="band"><div class="row" style="justify-content:space-between"><b>${r.title}</b><span>${r.d?`${c} من ${r.n}`:bub(r.k)}</span></div><br>${qh(q)}
   <div id="os">${q.t?'<input type="text" id="ti" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة"><br><br><button class="go" id="ck">تأكيد</button>':O.map((o,i)=>`<button class="o ${q.ao?'':'en'}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div><br><button id="home">خروج</button></div>`);
   on('home',home);let did=0;
-  const chk=(v,el)=>{if(did)return;did=1;const ok=v.trim().toLowerCase()==q.a.toLowerCase();
+  const chk=(v,el)=>{if(did)return;did=1;const ok=v.trim().toLowerCase()==q.a.toLowerCase();st.all=(st.all||0)+1;st.ok=(st.ok||0)+(ok?1:0);
+   act(r.d?`في التشخيص: السؤال ${c} من ${r.n}`:'يتدرّب على: '+r.title);
    app.querySelectorAll('.o').forEach(b=>{b.disabled=true;if(r.d)return;if(O[b.dataset.i]==q.a)b.classList.add('right');else if(b==el)b.classList.add('wrong')});
    if(el)el.classList.add('sel');
    const set=o=>{if(r.d)(r.res[q.k]??=[]).push(o);else mark(q.k,o)};
@@ -347,25 +360,26 @@ function build(x){
  const Q=[...RQ[x=='A'?2:3],...sh(gs).map(k=>S[k].qs[n]),...vw.map(([i,w],j)=>vq(i,w,j%2)),...sw.map(sq)].map(q=>({...q,o:q.o&&sh(q.o)}));
  return{Q,ans:{},txt:'',topic:Math.random()*W.length|0,t0:Date.now()}}
 function mock(x){
- let m=st.mock[x];if(m&&m.done)return result(x);if(!m){m=st.mock[x]=build(x);save()}
+ let m=st.mock[x];if(m&&m.done)return result(x);scr='';if(!m){m=st.mock[x]=build(x);act('بدأ النموذج '+(x=='A'?'أ':'ب'),1)}
  const item=(q,i)=>`<div class="qq"><p class="q ${q.ar||q.t?'':'en'}">${q.t?`${i+1}. اكتب بالإنجليزية: ${q.q} <span class="en" style="display:inline-block">${q.h}</span>`:`${i+1}. ${esc(q.q)}`}</p>${q.t?`<input type="text" dir="ltr" id="m${i}" data-i="${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="إجابة ${i+1}" value="${esc(m.ans[i]||'')}">`:q.o.map((o,j)=>`<label class="o ${q.ao?'':'en'}"><input type="radio" name="m${i}" id="m${i}-${j}" data-i="${i}" value="${esc(o)}" ${m.ans[i]===o?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
  const sec=(t,a,b)=>`<h2 style="margin-top:36px">${t}</h2>${m.Q.slice(a,b).map((q,i)=>item(q,i+a)).join('')}`;
  view(`<div class="band"><h1>النموذج ${x=='A'?'أ':'ب'}: 40 درجة</h1><p>بدون كتاب وبدون مساعدة. الإجابات محفوظة لو خرجت.</p><div class="row stick"><b>الوقت: <span id="tm" class="en" style="display:inline-block"></span></b><button id="home">خروج</button></div>
  <h2 style="margin-top:28px">القطعة (8 درجات)</h2><div class="box en">${esc(R[m.Q[0].p][0])}</div>${m.Q.slice(0,8).map(item).join('')}${sec('القواعد (14 درجة)',8,22)}${sec('الكلمات (6 درجات)',22,28)}${sec('الإملاء (6 درجات)',28,34)}
  <h2 style="margin-top:36px">الكتابة (6 درجات)</h2><p>اكتب فقرة من 60 كلمة على الأقل عن: <b>${W[m.topic][0]}</b></p><textarea id="tx" dir="ltr" spellcheck="false" aria-label="الفقرة"></textarea><p class="mut"><span id="wc"></span> كلمة</p><button class="go" id="sub">سلّم الورقة</button> <span id="sm"></span></div>`);
  const tx=document.getElementById('tx'),c=()=>document.getElementById('wc').textContent=wc(tx.value);tx.value=m.txt;c();tx.oninput=()=>{m.txt=tx.value;c();save()};
- app.querySelectorAll('[data-i]').forEach(e=>e.oninput=()=>{m.ans[e.dataset.i]=e.value;save()});
+ app.querySelectorAll('[data-i]').forEach(e=>e.oninput=()=>{m.ans[e.dataset.i]=e.value;act(`في النموذج ${x=='A'?'أ':'ب'}: جاوب ${Object.keys(m.ans).length} من 34`)});
  const T=()=>{const s=(Date.now()-m.t0)/1000|0;document.getElementById('tm').textContent=(s/60|0)+':'+two(s%60)};T();tick=setInterval(T,1000);
  on('home',home);let warn=0;
  on('sub',()=>{const e=m.Q.filter((q,i)=>!(m.ans[i]||'').trim()).length;if((e||wc(m.txt)<60)&&!warn++){document.getElementById('sm').textContent=`${e?e+' أسئلة بلا إجابة. ':''}${wc(m.txt)<60?'الفقرة أقل من 60 كلمة. ':''}اضغط مرة ثانية للتسليم.`;return}
   m.auto=0;m.Q.forEach((q,i)=>{const ok=(m.ans[i]||'').trim().toLowerCase()==q.a.toLowerCase();m.auto+=ok;q.ok=ok});
   for(const k of new Set(m.Q.map(q=>q.k))){const z=m.Q.filter(q=>q.k==k);if(z.some(q=>!q.ok))mark(k,false)}
-  m.done=1;m.at=Date.now();m.min=Math.round((m.at-m.t0)/6e4);save();result(x)});
+  m.done=1;m.at=Date.now();m.min=Math.round((m.at-m.t0)/6e4);act(`سلّم النموذج ${x=='A'?'أ':'ب'}: ${m.auto}/34 قبل الكتابة`,1);result(x)});
 }
 function result(x){
+ scr='r'+x;
  const m=st.mock[x],bad=m.Q.filter(q=>!q.ok),w=m.w||m.d||Array(6).fill(false);
  view(`<div class="band"><h1>نتيجة النموذج ${x=='A'?'أ':'ب'}</h1><p><span class="big" id="tt"></span></p><p id="vd"></p>
- <h2>تصحيح الكتابة: ولي الأمر</h2><p>الموضوع: ${W[m.topic][0]}. عدد الكلمات: ${wc(m.txt)}</p><div class="box en" id="tx" style="white-space:pre-wrap"></div>
+ <h2>تصحيح الكتابة: ولي الأمر</h2>${db&&!m.w?'<p>وصلت الفقرة لولي الأمر، وتظهر الدرجة هنا لما يصححها. كمّل علاج الأخطاء الآن.</p>':''}<p>الموضوع: ${W[m.topic][0]}. عدد الكلمات: ${wc(m.txt)}</p><div class="box en" id="tx" style="white-space:pre-wrap"></div>
  <p>ضع علامة على كل شرط تحقق، وكل علامة بدرجة:</p>${CH.map((c,i)=>`<label class="c"><input type="checkbox" id="w${i}" ${w[i]?'checked':''}>${c}</label>`).join('')}<button class="go" id="sv">اعتمد درجة الكتابة</button>
  <h2 style="margin-top:36px">الأخطاء (${bad.length})</h2>${bad.map(q=>`<div class="qq"><p class="q ${q.ar||q.t?'':'en'}">${esc(q.q)}</p><p>إجابتك: <span class="en">${esc(m.ans[m.Q.indexOf(q)]||'فارغة')}</span><br><b>الصحيح: <span class="en">${esc(q.a)}</span></b></p>${S[q.k].rule?`<p class="mut">${S[q.k].rule}</p>`:''}</div>`).join('')||'<p>لا يوجد أخطاء.</p>'}
  <br><div class="row">${bad.length?'<button class="go" id="fx">عالج الأخطاء</button>':''}${back}<button id="ag">أعد النموذج</button></div></div>`);
@@ -374,10 +388,41 @@ function result(x){
  on('sv',()=>{m.w=CH.map((_,i)=>document.getElementById('w'+i).checked);save();up();scrollTo(0,0)});
  on('fx',()=>skill(weak()));on('home',home);on('ag',()=>{delete st.mock[x];save();mock(x)});
 }
-function writing(){view(`<div class="band"><h1>الكتابة: 6 مواضيع جاهزة</h1><p>لا تحفظ حرفيًا. احفظ 3 جمل تصلح لأي موضوع، وغيّر الباقي لتفاصيلك.</p><div class="box"><h3>الخطة: 7 جمل تكفي 60 كلمة</h3><p>1 جملة افتتاح، 2–5 تفاصيل، 6 سبب بـ because، 7 ختام بـ I think.</p></div>${W.map(w=>`<div class="qq"><h2>${w[0]}</h2><p class="en">${esc(w[1])}</p></div>`).join('')}<h2 style="margin-top:28px">قبل التسليم</h2><ul>${CH.map(c=>`<li>${c}</li>`).join('')}</ul>${back}</div>`);on('home',home)}
-function morning(){view(`<div class="band"><h1>ورقة الصباح</h1><p>اقرأها مرة واحدة. أي قاعدة تتردد فيها، اقرأ مثالها بصوت عالٍ.</p>${G.map((g,i)=>`<div class="qq"><h3>${g[1]}</h3><p>${g[2]}</p><p class="en"><b>${g[3]}</b></p></div>`).join('')}<div class="box"><h3>داخل الاختبار</h3><p>اقرأ أسئلة القطعة قبل القطعة. ابدأ بالسهل، ولا تترك سؤالًا فارغًا. اترك 5 دقائق لمراجعة النقاط والحروف الكبيرة. في الاختيارات ابحث عن الكلمة المفتاح: yesterday، since، now، than.</p></div>${back}</div>`);on('home',home)}
+function writing(){scr='';act('يراجع نماذج الكتابة',1);view(`<div class="band"><h1>الكتابة: 6 مواضيع جاهزة</h1><p>لا تحفظ حرفيًا. احفظ 3 جمل تصلح لأي موضوع، وغيّر الباقي لتفاصيلك.</p><div class="box"><h3>الخطة: 7 جمل تكفي 60 كلمة</h3><p>1 جملة افتتاح، 2–5 تفاصيل، 6 سبب بـ because، 7 ختام بـ I think.</p></div>${W.map(w=>`<div class="qq"><h2>${w[0]}</h2><p class="en">${esc(w[1])}</p></div>`).join('')}<h2 style="margin-top:28px">قبل التسليم</h2><ul>${CH.map(c=>`<li>${c}</li>`).join('')}</ul>${back}</div>`);on('home',home)}
+function morning(){scr='';act('يراجع ورقة الصباح',1);view(`<div class="band"><h1>ورقة الصباح</h1><p>اقرأها مرة واحدة. أي قاعدة تتردد فيها، اقرأ مثالها بصوت عالٍ.</p>${G.map((g,i)=>`<div class="qq"><h3>${g[1]}</h3><p>${g[2]}</p><p class="en"><b>${g[3]}</b></p></div>`).join('')}<div class="box"><h3>داخل الاختبار</h3><p>اقرأ أسئلة القطعة قبل القطعة. ابدأ بالسهل، ولا تترك سؤالًا فارغًا. اترك 5 دقائق لمراجعة النقاط والحروف الكبيرة. في الاختيارات ابحث عن الكلمة المفتاح: yesterday، since، now، than.</p></div>${back}</div>`);on('home',home)}
 window.claude?.hot?.snapshot?.(()=>st);
-const boot=d=>{if(d&&d.s&&Object.keys(d.s).length)st=d;home()};
+// صفحة ولي الأمر
+let rows=null,gr={},ferr='',edit={};
+const ago=t=>{const m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<1?'الآن':m<60?`قبل ${m} دقيقة`:m<1440?`قبل ${m/60|0} ساعة و${m%60} دقيقة`:new Date(t).toLocaleDateString('ar')};
+const hm=t=>{const d=new Date(t);return two(d.getHours())+':'+two(d.getMinutes())};
+const num=v=>Number(v)||0;
+function follow(){scr='follow';
+ if(!stop&&db){const a=db.collection('progress').onSnapshot(z=>{rows=z.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>num(y.at)-num(x.at));ferr='';if(scr=='follow')paint()},()=>{ferr='تعذرت قراءة التقدم. أعد فتح الصفحة.';stop=null;if(scr=='follow')paint()});
+  const b=db.collection('grades').onSnapshot(z=>{gr=Object.fromEntries(z.docs.map(d=>[d.id,d.data()]));if(scr=='follow')paint()},()=>{});stop=()=>{a();b()}}
+ paint()}
+function paint(){
+ const d=rows&&rows[0],y=scrollY;clearInterval(tick);tick=setInterval(()=>{const e=document.getElementById('ag0');if(e&&d)e.textContent=ago(num(d.at))},20000);
+ const top=b=>`<div class="band top"><h1>متابعة ولي الأمر</h1>${b}</div>`,foot=`<div class="band"><button id="bk">افتح صفحة الطالب</button></div>`;
+ if(!d){app.innerHTML=top(`<p>${ferr||(!db?'جارٍ الاتصال. إذا بقيت الرسالة، سجّل الدخول إلى claude.ai وأعد فتح الصفحة.':rows?'لا يوجد تقدم بعد. يظهر هنا وحده بعد أول إجابة على جهاز الطالب.':'جارٍ التحميل…')}</p>`)+foot}
+ else{const P=d.p||{},done=KEYS.filter(k=>num(P[k])>=100).length,g=gr[d.id]||{},w=x=>g[x]&&d[x]&&g[x].at===d[x].at?g[x].w:d[x]&&d[x].w,tot=x=>num(d[x].auto)+w(x).filter(Boolean).length;
+  const last=['A','B'].filter(x=>d[x]&&d[x].done&&w(x)).sort((a,b)=>num(d[b].at)-num(d[a].at))[0];
+  const G4=[[d.diag,'التشخيص'+(d.diag?': '+d.diag:'')],[done==KEYS.length,`المهارات: ${done} من ${KEYS.length}`],[last&&tot(last)>=36,'اختبار تجريبي 36 أو أكثر'+(last?`: ${tot(last)}/40`:'')],[last&&w(last).filter(Boolean).length>=5,'الكتابة 5 من 6 أو أكثر'+(last?`: ${w(last).filter(Boolean).length}`:'')]];
+  const wk=KEYS.filter(k=>num(P[k])<100).sort((a,b)=>num(P[a])-num(P[b]));
+  const mk=x=>{const m=d[x],n=x=='A'?'أ':'ب';if(!m)return`<div class="qq"><h3>النموذج ${n}</h3><p>لم يبدأ.</p></div>`;if(!m.done)return`<div class="qq"><h3>النموذج ${n}</h3><p>يحل الآن: ${num(m.n)} من 34.</p></div>`;
+   const v=w(x),e=edit[x+m.at]||v||[];return`<div class="qq"><h3>النموذج ${n}: ${v?tot(x)+'/40':num(m.auto)+'/34 قبل الكتابة'}</h3><p>سلّمه ${hm(num(m.at))} خلال ${num(m.min)} دقيقة.</p><p><b>${v?'الفقرة (مصححة)':'الفقرة تنتظر تصحيحك'}</b> عن ${esc(m.topic)}:</p><div class="box en" style="white-space:pre-wrap">${esc(m.txt||'—')}</div>${CH.map((c,i)=>`<label class="c"><input type="checkbox" id="f${x}${i}" data-x="${x}" ${e[i]?'checked':''}>${c}</label>`).join('')}<button class="go" data-sv="${x}">أرسل الدرجة</button> <span id="ms${x}"></span>
+   <h3 style="margin-top:20px">أخطاؤه (${(m.bad||[]).length})</h3>${(m.bad||[]).map(b=>`<p><b>${esc(b.n)}</b><br><span class="en" style="display:block">${esc(b.q)}</span>كتب: <span class="en">${esc(b.y||'فارغة')}</span> · الصحيح: <b class="en">${esc(b.a)}</b></p>`).join('')}</div>`};
+  app.innerHTML=top(`<p><b>${esc(d.act)}</b><br>آخر نشاط: <span id="ag0">${ago(num(d.at))}</span></p><p><span class="big">${done}/${KEYS.length}</span> مهارة مكتملة</p><p>جاوب ${num(d.all)} سؤالًا، منها ${num(d.ok)} صحيحة.</p><p class="mut">${ferr||'الصفحة تتحدث وحدها.'}${rows.length>1?` يوجد ${rows.length} أجهزة، والمعروض آخر جهاز نشط.`:''}</p>`)
+  +`<div class="band"><h2>${G4.every(x=>x[0])?'جاهز للاختبار':'الجاهزية'}</h2><ul class="gate">${G4.map(x=>`<li class="${x[0]?'y':''}">${esc(x[1])}</li>`).join('')}</ul>${wk.length?`<h2>لم تكتمل بعد (${wk.length})</h2><div class="w">${wk.map(k=>`<div><span>${S[k].n}</span><b>${num(P[k])}%</b></div>`).join('')}</div>`:''}</div><div class="band"><h2>الاختبارات التجريبية</h2>${mk('A')+mk('B')}</div><div class="band"><h2>سجل اليوم</h2><ol class="plan">${[...(d.log||[])].reverse().map(l=>`<li><b class="t">${hm(num(l.t))}</b><span>${esc(l.x)}</span></li>`).join('')}</ol></div>`+foot;
+  app.querySelectorAll('[data-x]').forEach(c=>c.onchange=()=>{const x=c.dataset.x;edit[x+d[x].at]=CH.map((_,i)=>document.getElementById('f'+x+i).checked)});
+  app.querySelectorAll('[data-sv]').forEach(b=>b.onclick=async()=>{const x=b.dataset.sv,v=CH.map((_,i)=>document.getElementById('f'+x+i).checked);b.disabled=true;try{const c={...(gr[d.id]||{}),[x]:{at:d[x].at,w:v}};await db.doc('grades/'+d.id).set(c);delete edit[x+d[x].at];gr[d.id]=c;paint();document.getElementById('ms'+x).textContent='وصلت الدرجة للطالب.'}catch(e){b.disabled=false;document.getElementById('ms'+x).textContent='لم تُحفظ. حاول مرة ثانية.'}})}
+ on('bk',()=>{location.hash='student'});scrollTo(0,y)}
+addEventListener('hashchange',()=>{if(location.hash=='#follow')follow();else if(scr=='follow')home()});
+const link=async()=>{if(!window.claude?.use)return;db=await window.claude.use('db').catch(()=>null);
+ if(!db){sync='المتابعة لا تعمل: افتح الصفحة بعد تسجيل الدخول إلى claude.ai';return label()}
+ sync='المتابعة متصلة: تقدمك يظهر لولي الأمر تلقائيًا';
+ db.doc('grades/'+dev).onSnapshot(z=>{if(!z.exists)return;const g=z.data();let ch=0;for(const x of['A','B']){const m=st.mock[x];if(m&&m.done&&g[x]&&g[x].at===m.at&&JSON.stringify(m.w)!=JSON.stringify(g[x].w)){m.w=[...g[x].w];ch=1}}if(ch){save();if(scr=='home')home();else if(scr=='rA'||scr=='rB')result(scr[1])}},()=>{});
+ if(scr=='home')home();else if(scr=='follow')follow();push()};
+const boot=d=>{if(d&&d.s&&Object.keys(d.s).length)st=d;home();link()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 /*T*/
 }
