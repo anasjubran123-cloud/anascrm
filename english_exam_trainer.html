@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ar">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>جاهز لاختبار الإنجليزي</title>
+<meta name="claude:search" content="Arabic exam-eve trainer for third-intermediate English (Super Goal 3, units 1 to 6). A student takes a diagnostic, drills weak grammar, vocabulary and spelling, writes a paragraph and sits two 40-mark mock papers. It looks like a pink bubble answer sheet that fills in as skills are proven. Also a study plan, revision checklist or English quiz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1017);--ink:light-dark(#1f1a1d,#f8e9ef);--soft:light-dark(#fde7ef,#371c29);--pink:light-dark(#c2185b,#ff82ae);--line:light-dark(#eba6c0,#7b3f58);--on:light-dark(#fff,#2a0b18);--mut:light-dark(#6b5560,#cfa9b9);--ok:light-dark(#0b6b57,#6fe0c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1100px;margin-inline:auto}
+.top{background:var(--soft);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.3;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);font-weight:800}h2{font-size:24px}h3{font-size:18px}
+p{margin:0 0 .8em;max-width:68ch}.mut{color:var(--mut);font-size:15px}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 20px;border-radius:999px;border:2px solid var(--pink);background:none;color:var(--pink);cursor:pointer}
+button.go{background:var(--pink);color:var(--on)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:22px 36px;background:var(--bg);border:2px solid var(--line);padding:20px;margin-top:20px}
+.sheet h3{font-size:15px;color:var(--pink);border-bottom:2px solid var(--line);padding-bottom:4px;margin:0}
+.sk{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:500;padding:6px 2px;text-align:start;gap:10px;font-size:16px;line-height:1.35}
+.sk:hover{background:var(--soft)}
+.bb{display:flex;gap:5px;flex:none}.bb i{width:18px;height:18px;border-radius:50%;border:2px solid var(--pink)}.bb i.f{background:var(--ink);border-color:var(--ink)}
+ol.plan{list-style:none;margin:0 auto;padding:0}.plan li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plan b.t{font:700 20px Alexandria,sans-serif;color:var(--pink);direction:ltr;text-align:right}.plan li.done{color:var(--ok)}.plan li.done b.t{color:var(--ok)}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate;font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+.q{font-size:20px;font-weight:500;line-height:1.55;margin:0 0 14px;max-width:none}
+.o{display:flex;gap:12px;align-items:center;width:100%;border:2px solid var(--line);border-radius:12px;color:var(--ink);font-weight:500;padding:10px 16px;margin-bottom:10px;text-align:start;cursor:pointer;min-height:48px}
+.o::before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--pink);flex:none}
+.o.sel::before,.o:has(input:checked)::before{background:var(--ink);border-color:var(--ink)}
+.o.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.o.wrong{border-color:var(--pink);background:var(--soft)}.o:disabled{opacity:1}
+.o input{position:absolute;opacity:0;width:1px}.o:has(input:focus-visible){outline:3px solid var(--ink)}
+.box{background:var(--soft);padding:16px 20px;border-radius:12px;margin:14px auto}
+.box p:last-child{margin:0}
+input[type=text],input[type=time],textarea{font:inherit;font-size:18px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px 14px;width:100%;min-height:48px}
+input[type=time]{width:auto}textarea{min-height:220px}
+.qq{border-bottom:1px solid var(--line);padding:18px 0}
+.big{font:800 clamp(40px,9vw,72px)/1 Alexandria,sans-serif;color:var(--pink);direction:ltr;display:inline-block}
+.gate{list-style:none;padding:0;margin:0 auto 1em}.gate li{padding:5px 0}.gate li::before{content:"○";color:var(--pink);font-weight:700;margin-inline-end:10px}.gate li.y{color:var(--ok)}.gate li.y::before{content:"●";color:var(--ok)}
+.w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 32px}.w div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+label.c{display:flex;gap:10px;align-items:center;min-height:44px}label.c input{width:22px;height:22px;accent-color:var(--pink);flex:none}
+.stick{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:2px solid var(--line);padding:8px 0;z-index:2;justify-content:space-between}
+</style>
+<div dir="rtl" lang="ar" id="app"></div>
+<script>
+{
+// كل قاعدة: السؤال | الصحيح | خطأ | خطأ. الأول للتشخيص، 2-4 للتدريب، 5 لنموذج أ، 6 لنموذج ب
+const G=[
+[1,'المضارع البسيط والتكرار','مع he/she/it نضيف s للفعل. always / usually / sometimes / never تأتي قبل الفعل الأساسي وبعد is/are.','He usually gets up early. · She is always busy.',`
+My brother ___ his email every morning.|checks|check|checking
+Sara ___ late for school.|is never|never is|never
+They ___ to the gym on Fridays.|don't go|doesn't go|not go
+Ali ___ the bus to school.|always takes|takes always|always take
+___ your father work on Saturdays?|Does|Do|Is
+We ___ dinner together at home.|usually have|have usually|usually has`],
+[1,'How often / How much / How long','How often = كم مرة، How much = كم الكمية أو السعر، How long = كم المدة.','How often do you exercise? Twice a week.',`
+___ do you exercise? – Three times a week.|How often|How long|How much
+___ does it take to get to school? – Twenty minutes.|How long|How often|How much
+___ time do you spend online? – About two hours.|How much|How often|How many
+___ do you visit your grandparents? – Every Friday.|How often|How much|How long
+___ do you sleep at night? – For eight hours.|How long|How often|How much
+___ does this phone cost? – 900 riyals.|How much|How long|How often`],
+[1,'All / Both / Neither / None','Both = الاثنان، Neither = ولا واحد من اثنين، All = الكل (3 فأكثر)، None = ولا واحد من 3 فأكثر.','Both of them are tall. · None of the five boys is late.',`
+I have two brothers. ___ of them are doctors.|Both|All|None
+Ali and Omar don't smoke. ___ of them smokes.|Neither|Both|All
+There are 30 students in class. ___ of them have books.|All|Both|Neither
+I asked five friends, but ___ of them knew the answer.|none|neither|both
+Fahad likes tea and Saad likes tea. ___ of them like tea.|Both|Neither|None
+I called my two cousins, but ___ of them answered.|neither|none|all`],
+[2,'الماضي البسيط','المنتظم + ed، والشاذ يُحفظ (go–went, buy–bought). بعد did / didn\'t يرجع الفعل لأصله.','She went home. · Did she go home?',`
+We ___ to Jeddah last summer.|went|go|gone
+She didn't ___ the test yesterday.|take|took|taken
+___ you see the match last night?|Did|Do|Were
+He ___ a new car two weeks ago.|bought|buys|buyed
+Where ___ you yesterday evening?|were|was|did
+My uncle ___ English in London in 2015.|studied|studies|study`],
+[2,'be born والمبني للمجهول في الماضي','was / were + التصريف الثالث. الولادة دائمًا was born / were born.','He was born in Dammam. · The house was built in 1990.',`
+I ___ in Riyadh in 2012.|was born|born|am born
+Where ___ your parents born?|were|was|did
+The hospital ___ in 1995.|was built|built|was build
+My twin sisters ___ in Makkah.|were born|was born|born
+The first telephone ___ by Bell.|was invented|invented|was invent
+These letters ___ a long time ago.|were written|was written|wrote`],
+[2,'used to','عادة في الماضي انتهت: used to + الفعل المجرد. في السؤال والنفي: did / didn\'t use to بدون d.','I used to play here. · Did you use to live here?',`
+My family used to ___ in Makkah.|live|lived|living
+She ___ play with dolls when she was little.|used to|use to|uses to
+Did you ___ walk to school?|use to|used to|using to
+He didn't ___ like vegetables, but now he does.|use to|used to|uses to
+When I was little, I used to ___ toy cars.|collect|collected|collecting
+People ___ travel by camel in the past.|used to|are used|use`],
+[3,'المضارع المستمر','am / is / are + ing لما يحدث الآن، أو لموعد مرتب في المستقبل.','I am studying now. · We are flying tomorrow.',`
+Be quiet! The baby ___.|is sleeping|sleeps|sleep
+Look! The plane ___ off.|is taking|takes|take
+What ___ you doing now?|are|do|is
+We ___ to Dubai tomorrow. We have the tickets.|are flying|flies|flew
+The passengers ___ for the plane right now.|are waiting|waits|waited
+I can't talk now. I ___ my bags.|am packing|pack|packed`],
+[3,'going to و will','going to لخطة مقررة مسبقًا، will لقرار لحظي أو وعد. بعدهما الفعل مجرد.','I\'m going to visit Abha. · I\'ll help you!',`
+We have a plan. We ___ visit Egypt next month.|are going to|will to|going to
+The phone is ringing. – OK, I ___ answer it.|will|am going|going to
+She is going to ___ her uncle next week.|visit|visits|visiting
+Don't worry. I ___ help you with your bags.|will|am|going
+What ___ you going to do after school?|are|will|do
+I promise I ___ call you tonight.|will|am going|to`],
+[3,'to + الفعل للغرض','نجيب عن «لماذا؟» بـ to + الفعل المجرد.','I went to the shop to buy milk.',`
+He went to the airport ___ his father.|to meet|meet|for meet
+She is going to London ___ English.|to study|studying|for study
+I turned on the computer ___ my email.|to check|check|checked
+We stopped at a café ___ some coffee.|to drink|drink|for drink
+They are saving money ___ a house.|to buy|buy|bought
+He called the hotel ___ a room.|to reserve|reserve|for reserve`],
+[3,'after / before / as soon as','بعد هذه الروابط نستخدم المضارع البسيط حتى لو المعنى مستقبل، بدون will.','I will call you as soon as I arrive.',`
+I will call you as soon as I ___.|arrive|will arrive|arrived
+Before you ___ the plane, show your boarding pass.|get on|will get on|got on
+After he ___ his homework, he will go out.|finishes|will finish|finish
+We will eat as soon as the food ___ ready.|is|will be|was
+Fasten your seat belt ___ the plane takes off.|before|after|until
+She will pack her bags before she ___ to the airport.|goes|will go|went`],
+[4,'الكميات: much / many / few / little','many و a few مع المعدود (apples)، much و a little مع غير المعدود (milk). a lot of و enough مع الاثنين.','a few eggs · a little salt',`
+There isn't ___ milk in the fridge.|much|many|a few
+We need ___ eggs for the cake.|a few|a little|much
+How ___ apples do you want?|many|much|little
+Add ___ salt to the soup.|a little|a few|many
+I can't buy it. I don't have ___ money.|enough|many|a few
+There are ___ people in the market today.|a lot of|much|a little`],
+[4,'something / anything / nothing','something للإثبات، anything للنفي والسؤال، nothing معناها منفي فلا نضع معها not.','I don\'t want anything. = I want nothing.',`
+I don't want ___ to eat.|anything|something|nothing
+I'm thirsty. I need ___ to drink.|something|anything|nothing
+The box is empty. There is ___ in it.|nothing|anything|something
+Did you buy ___ at the supermarket?|anything|nothing|any
+There isn't ___ in the fridge.|anything|nothing|something
+Come here! I want to tell you ___.|something|anything|nothing`],
+[4,'كلمات الترتيب','First ثم Then / Next / After that، وFinally للخطوة الأخيرة.','First, wash the rice. Finally, serve it.',`
+___, wash the rice. Then, boil the water.|First|Finally|After that
+First, cut the onions. ___, fry them in oil.|Then|First|Finally
+Mix, bake, and cool the cake. ___, eat it!|Finally|First|Before
+Which word starts a recipe?|First|Next|Finally
+First, open the box. ___, take out the phone.|Next|First|Ago
+Which word shows the last step?|Finally|Then|First`],
+[4,'الضمائر المنعكسة','myself, yourself, himself, herself, itself, ourselves, yourselves, themselves. لا يوجد hisself ولا theirselves.','She made it herself.',`
+I made this sandwich ___.|myself|me|himself
+She cut ___ with a knife.|herself|himself|her
+The boys cooked dinner ___.|themselves|theirselves|himself
+Ahmed taught ___ to swim.|himself|hisself|him
+We painted the room ___.|ourselves|ourself|themselves
+Be careful, Omar! Don't hurt ___.|yourself|yourselves|myself`],
+[5,'المضارع التام مع for / since','have / has + التصريف الثالث. since + بداية (2020, Monday)، for + مدة (two years).','I have lived here since 2020 / for six years.',`
+I have lived here ___ 2020.|since|for|ago
+He has worked in the bank ___ ten years.|for|since|from
+How long ___ you had your phone?|have|has|did
+She ___ known Mona since they were children.|has|have|is
+We have ___ friends for a long time.|been|be|were
+They have studied English ___ last September.|since|for|in`],
+[5,'التام أم الماضي البسيط؟','مع وقت محدد انتهى (yesterday, ago, in 2010) نستخدم الماضي. مع for/since أو تجربة بلا وقت نستخدم التام.','I saw him yesterday. · I have seen him before.',`
+I ___ my keys yesterday.|lost|have lost|lose
+She ___ here since Sunday.|has been|was|is
+We ___ to Paris in 2019.|went|have gone|have been
+___ you ever eaten sushi?|Have|Did|Do
+He ___ the company three years ago.|started|has started|starts
+I ___ this car for five years, and I still drive it.|have had|had|has had`],
+[5,'المبني للمجهول','is / are (أو was / were) + التصريف الثالث. نستخدم by لمن قام بالفعل.','Cars are made in Japan.',`
+These cars ___ in Japan.|are made|make|are making
+English ___ in many countries.|is spoken|speaks|is spoke
+This book was written ___ a famous writer.|by|from|with
+Dates ___ in Saudi Arabia.|are grown|grow|is grown
+The new mall ___ last year.|was opened|opened by|is open
+The rooms ___ every day.|are cleaned|is cleaned|cleans`],
+[6,'المقارنة والتفضيل','قصير: er + than / the + est. طويل: more + than / the most. good–better–best، bad–worse–worst.','Riyadh is bigger than Abha.',`
+Riyadh is ___ than Abha.|bigger|big|biggest
+This is ___ hotel in the city.|the most expensive|more expensive|most expensive
+My phone is ___ than yours.|better|gooder|best
+Mount Everest is ___ mountain in the world.|the highest|higher|the higher
+This test is ___ than the last one.|more difficult|difficulter|most difficult
+It was the ___ day of my life.|worst|worse|bad`],
+[6,'as … as','للتساوي: as + الصفة الأصلية + as. not as … as تعني أقل.','He is as tall as his father.',`
+Ali is as ___ as his father.|tall|taller|tallest
+The bus is not as fast ___ the train.|as|than|like
+Tea is ___ popular as coffee here.|as|more|so
+This bag isn't as ___ as that one.|heavy|heavier|heaviest
+My room is as big ___ yours.|as|than|to
+Gold is more expensive than silver, so silver is not ___ gold.|as expensive as|more expensive as|expensive than`],
+[6,'السؤال غير المباشر','بعد Do you know / Can you tell me يأتي الفاعل قبل الفعل، وبدون do/does/did. لسؤال نعم/لا نستخدم if.','Do you know where the bank is?',`
+Do you know where ___?|the bank is|is the bank|the bank
+Can you tell me what time ___?|it is|is it|it
+Do you know where he ___?|lives|does live|live
+Can you tell me how much ___?|this costs|does this cost|this cost
+Do you know ___ the museum is open today?|if|does|that is
+Could you tell me when ___?|the train leaves|does the train leave|leaves the train`],
+[6,'أداة التعريف the','the مع الشيء المعروف أو الوحيد (the sun)، والتفضيل، والأنهار والبحار. لا نضعها قبل أسماء المدن ومعظم الدول.','the Red Sea · Riyadh',`
+___ sun is very hot today.|The|A|An
+I live in ___ Jeddah.|(no article)|the|a
+We went swimming in ___ Red Sea.|the|a|(no article)
+I saw a film yesterday. ___ film was great.|The|A|An
+She is ___ best student in the class.|the|a|(no article)
+My cousin moved to ___ Egypt last year.|(no article)|the|an`]
+];
+const VT=['أسلوب الحياة','قصص الحياة','السفر والمطار','الطعام والتسوق','منذ متى؟','المدينة والأماكن'];
+const V=[
+'lifestyle=أسلوب حياة,habit=عادة,healthy=صحي,exercise=يتمرن,message=رسالة,device=جهاز,spend=يقضي أو ينفق,average=متوسط,relax=يسترخي,twice=مرتين',
+'born=مولود,biography=سيرة ذاتية,famous=مشهور,graduate=يتخرج,marry=يتزوج,childhood=طفولة,disease=مرض,success=نجاح,career=مسيرة مهنية,award=جائزة',
+'passenger=مسافر,luggage=أمتعة,passport=جواز سفر,flight=رحلة جوية,boarding pass=بطاقة صعود الطائرة,departure=مغادرة,arrival=وصول,customs=الجمارك,ticket=تذكرة,seat belt=حزام الأمان',
+'recipe=وصفة طبخ,ingredients=مكونات,vegetables=خضروات,bottle=زجاجة,receipt=فاتورة شراء,delicious=لذيذ,meal=وجبة,flour=طحين,customer=زبون,boil=يغلي',
+'company=شركة,experience=خبرة,recently=مؤخرًا,already=بالفعل,invent=يخترع,produce=ينتج,employee=موظف,factory=مصنع,since=منذ,collect=يجمع',
+'museum=متحف,bridge=جسر,mountain=جبل,capital=عاصمة,population=عدد السكان,expensive=غالي,famous sight=معلم مشهور,corner=زاوية,opposite=مقابل,island=جزيرة'
+].map(s=>s.split(',').map(x=>x.split('=')));
+const R=[
+["Khalid is fifteen. He used to have an unhealthy lifestyle. He played video games for six hours a day and ate fast food almost every night. Last year, his doctor told him to change. Now he walks to school, plays football twice a week and never eats fast food on school days. He still likes games, but he plays for only one hour. He says he feels much better.",
+`What is the passage about?|Changing to a healthy lifestyle|Buying video games|A famous doctor
+How often does Khalid play football now?|Twice a week|Every day|Never
+Who told Khalid to change?|His doctor|His father|His teacher
+Khalid plays video games now for ___.|one hour|six hours|two hours`],
+["Next Thursday, Majed and his family are flying to Istanbul. Their flight leaves at 9:30 in the morning, so they are going to get to the airport at 7:00. Majed's father has already booked a hotel near the sea. They are going to stay for five days. Majed wants to visit the old market to buy gifts for his friends. His sister wants to take photos of the bridges.",
+`When does the flight leave?|At 9:30|At 7:00|At 5:00
+Where is the hotel?|Near the sea|Near the market|Near the airport
+Why does Majed want to go to the market?|To buy gifts|To take photos|To eat dinner
+How long are they going to stay?|Five days|Seven days|Nine days`],
+["Yousef was born in a small village in 1970. His family was poor, and he used to walk five kilometers to school every day. He loved science, but there were no computers in his school. When he was eighteen, he moved to the city to study engineering. He worked in a restaurant at night to pay for his books. In 1995, he started a small computer company with two friends. At first, neither of his friends believed it would succeed. Today, the company has more than 400 employees. Yousef has never forgotten his village. In 2010, he built a school there and gave it fifty computers. \"Success is not money,\" he says. \"It is helping others.\"",
+`What is the best title?|From a Village to Success|How to Fix a Computer|A Restaurant in the City
+Where was Yousef born?|In a small village|In a big city|In a restaurant
+How did he use to go to school?|On foot|By bus|By car
+Why did he work at night?|To pay for his books|To help his friends|To learn cooking
+When did he start his company?|In 1995|In 1970|In 2010
+How many friends started the company with him?|Two|Four|Fifty
+What does "there" mean in "he built a school there"?|In his village|In the city|In the company
+For Yousef, success is ___.|helping others|having money|having a big house`],
+["Many tourists visit Green Island every year, but most of them only see the beach. The island has much more to offer. The old museum, opposite the post office, is the most popular building. It was built in 1890 and it is open every day except Monday. The highest mountain on the island is called Eagle Mountain. It takes about three hours to climb it, so take enough water with you. If you are hungry, try the fish market. The food there is as good as the food in expensive restaurants, but it is much cheaper. The best time to visit is spring, because summer is too hot and crowded. Before you leave, take the boat to the bridge to watch the sun go down.",
+`What is the passage mainly about?|Places to visit on an island|How to catch fish|The history of a museum
+Where is the museum?|Opposite the post office|Next to the beach|On the mountain
+When is the museum closed?|On Monday|On Friday|Every day
+How long does it take to climb Eagle Mountain?|About three hours|One hour|A day
+Why should you take water?|Because the climb is long|Because the sea is far|Because fish is salty
+The food in the fish market is ___ than in expensive restaurants.|cheaper|worse|hotter
+What does "there" mean in "The food there"?|At the fish market|At the museum|At the beach
+Why is summer not the best time?|It is hot and crowded|It is cold|The museum is closed`]
+];
+const W=[
+['My lifestyle (أسلوب حياتي)','I am a student and I have a busy but healthy lifestyle. I usually get up at six o\'clock and pray. Then I have breakfast and go to school. After school, I do my homework and help my family. I play football three times a week because I like sports. I sometimes use my phone, but I never use it for more than an hour. I always go to bed early. I think my lifestyle is healthy, and I feel happy.'],
+['My life story (قصة حياتي)','My name is … and I was born in … in 2012. When I was little, I used to play with toy cars and watch cartoons. I started school when I was six years old. I was shy, but I made many good friends there. Two years ago, my family moved to a new house. Last year, I got good grades and my parents were very proud of me. In the future, I want to be an engineer because I love computers.'],
+['A trip I am planning (رحلة أخطط لها)','Next holiday, I am going to travel to Abha with my family. We are going to go by plane because it is fast. First, we will stay in a small hotel near the mountains. Then we are going to visit the old market to buy honey. I want to take photos because the weather is beautiful there. Before we leave, I will pack my bags and check my ticket. I think it will be a wonderful trip.'],
+['How to make my favorite food (طريقة أكلتي المفضلة)','My favorite food is a cheese omelet. It is easy and delicious. You need three eggs, a little salt, some cheese and a little oil. First, break the eggs into a bowl and add the salt. Next, mix them well. Then heat the oil in a pan and pour in the eggs. After that, add the cheese and cook it for two minutes. Finally, put it on a plate. I usually eat it with bread. I made it myself yesterday!'],
+['My hobby (هوايتي)','My favorite hobby is swimming. I have practiced it since I was seven years old. My father taught me how to swim in the sea. Now I go to the pool twice a week with my best friend. We have been friends for five years. Swimming is good for my health, and it helps me relax after school. Last month, I won a small race and I was very happy. I hope I will be a famous swimmer one day.'],
+['My city (مدينتي)','I live in a beautiful city in Saudi Arabia. It is bigger than my grandfather\'s village, but it is not as quiet as the village. There are a lot of parks, markets and restaurants. The most popular place is the beach. My family and I go there every weekend to walk and eat. My favorite place is the museum because I can learn about history. The people in my city are kind. I think it is the best place to live.']
+];
+const CH=['60 كلمة أو أكثر','كل الجمل عن الموضوع المطلوب','كل جملة تبدأ بحرف كبير وتنتهي بنقطة، وI دائمًا كبيرة','زمن الفعل صحيح (خطأ أو خطآن بالكثير)','الإملاء صحيح (3 أخطاء بالكثير)','فيها روابط مثل and / because / then وجملة ختام'];
+const parse=(s,k,p)=>s.trim().split('\n').map(l=>{const a=l.split('|');return{k,p,q:a[0],a:a[1],o:a.slice(1)}});
+const S={};
+G.forEach((g,i)=>S['g'+i]={u:g[0],n:g[1],need:3,rule:g[2],ex:g[3],qs:parse(g[4],'g'+i)});
+V.forEach((v,i)=>S['v'+i]={u:i+1,n:'كلمات الوحدة: '+VT[i],need:8,v:i});
+S.sp={u:0,n:'الإملاء',need:10};S.rd={u:0,n:'فهم القطعة',need:4};
+const KEYS=Object.keys(S),RQ=R.map((r,i)=>parse(r[1],'rd',i));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=V.flat().filter(w=>!w[0].includes(' '));
+const vq=(i,w,rev)=>{const ot=sh(V[i].filter(x=>x!==w)).slice(0,2);return rev?{k:'v'+i,q:'ما معنى: '+w[1]+'؟',ar:1,a:w[0],o:[w[0],...ot.map(x=>x[0])]}:{k:'v'+i,q:w[0],a:w[1],ao:1,o:[w[1],...ot.map(x=>x[1])]}};
+const sq=w=>({k:'sp',t:1,q:w[1],h:w[0][0]+' _'.repeat(w[0].length-1),a:w[0]});
+const app=document.getElementById('app'),KEY='eng3m-v1';
+let st={s:{},diag:0,start:null,mock:{},log:[]};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const pr=k=>Math.min(1,(st.s[k]||0)/S[k].need),full=k=>pr(k)>=1;
+const mark=(k,ok,d)=>{st.s[k]=ok?(d?Math.ceil(S[k].need*.6):(st.s[k]||0)+1):0;save()};
+const bub=k=>{const n=Math.floor(pr(k)*3+.001);return`<span class="bb" role="img" aria-label="${n} من 3">${[0,1,2].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</span>`};
+const two=n=>String(n).padStart(2,'0'),now=()=>{const d=new Date;return two(d.getHours())+':'+two(d.getMinutes())};
+const wc=t=>(t.match(/[A-Za-z0-9']+/g)||[]).length;
+const mtot=m=>m.auto+(m.w||[]).filter(Boolean).length;
+const best=()=>['A','B'].map(x=>st.mock[x]).filter(m=>m&&m.done&&m.w).sort((a,b)=>b.at-a.at)[0];
+let run=null,tick;
+const view=h=>{clearInterval(tick);app.innerHTML=h;scrollTo(0,0)};
+const on=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+const back='<button id="home">الرجوع للرئيسية</button>';
+
+function home(){
+ const done=KEYS.filter(full).length,b=best();
+ const ga=[[st.diag,'أنهى الاختبار التشخيصي'],[done===KEYS.length,`كل المهارات مكتملة (${done} من ${KEYS.length})`],[b&&mtot(b)>=36,'36 من 40 أو أكثر في آخر اختبار تجريبي'+(b?` (الآن ${mtot(b)})`:'')],[b&&b.w.filter(Boolean).length>=5,'5 من 6 أو أكثر في الكتابة']];
+ const g=ga.filter(x=>x[0]).length;
+ const next=!st.diag?['ابدأ التشخيص',()=>diag()]:done<KEYS.length?['تدرّب على أضعف مهارة',()=>drill(weak())]:!st.mock.A?.w?['ابدأ النموذج أ',()=>mock('A')]:['ابدأ النموذج ب',()=>mock('B')];
+ if(!st.start){st.start=now();save()}
+ const P=[[25,'تشخيص','34 سؤالًا بدون مساعدة. يحدد وين الضعف.',st.diag],[10,'راحة','ماء وحركة، بدون جوال.'],[60,'القواعد الضعيفة','اضغط «أضعف مهارة» وكمّل لحد ما تمتلئ الدوائر.',KEYS.filter(k=>k[0]=='g').every(full)],[15,'راحة',''],[40,'الكلمات والإملاء','وحدة وحدة، اكتب الكلمة على ورق كمان.',KEYS.filter(k=>k[0]=='v'||k=='sp').every(full)],[30,'الكتابة','اقرأ 6 نماذج، واكتب اثنين منها بأسلوبك.'],[45,'عشاء وراحة',''],[60,'النموذج أ','ورقة كاملة من 40 بدون كتاب. ولي الأمر يصحح الفقرة.',st.mock.A?.w],[25,'تصحيح الأخطاء','كل خطأ يرجّع مهارته للتدريب.'],[45,'النموذج ب','بس إذا النموذج أ أقل من 36.',st.mock.B?.w||(st.mock.A?.w&&mtot(st.mock.A)>=36)]];
+ let [h,m]=st.start.split(':').map(Number),t=h*60+m;
+ const li=P.map(p=>{const s=two((t/60|0)%24)+':'+two(t%60);t+=p[0];return`<li class="${p[3]?'done':''}"><b class="t">${s}</b><div><b>${p[1]}</b> <span class="mut">${p[0]} دقيقة${p[3]?' · تم':''}</span>${p[2]?'<br>'+p[2]:''}</div></li>`}).join('');
+ const end=two((t/60|0)%24)+':'+two(t%60),late=t>22*60;
+ const col=u=>KEYS.filter(k=>S[k].u==u).map(k=>`<button class="sk" data-k="${k}"><span>${S[k].n}</span>${bub(k)}</button>`).join('');
+ view(`<div class="band top"><h1>${g==4?'جاهز للاختبار':'اختبار الإنجليزي بكرة'}</h1>
+ <p>${g==4?'كل الشروط الأربعة تحققت. راجع ورقة الصباح ونم بدري.':'كل دائرة سوداء إجابة أثبتها الطالب. لما تمتلئ الورقة وينجح في اختبار تجريبي، يكون جاهز.'}</p>
+ <div class="row"><button class="go" id="next">${next[0]}</button>${st.diag?'<button id="ma">النموذج أ</button><button id="mb">النموذج ب</button>':''}<button id="wr">الكتابة</button><button id="mo">ورقة الصباح</button></div>
+ <div class="sheet">${[1,2,3,4,5,6].map(u=>`<div><h3>الوحدة ${u}: ${VT[u-1]}</h3>${col(u)}</div>`).join('')}<div><h3>كل الوحدات</h3>${col(0)}</div></div></div>
+ <div class="band"><h2>متى نقول إنه جاهز؟</h2><ul class="gate">${ga.map(x=>`<li class="${x[0]?'y':''}">${x[1]}</li>`).join('')}</ul></div>
+ <div class="band" style="background:var(--soft)"><h2>خطة اليوم</h2><p class="row"><label for="st">بداية الدراسة</label><input type="time" id="st" value="${esc(st.start)}"><span>النهاية <b class="en">${end}</b></span></p>
+ ${late?'<p><b>الخطة تتجاوز 10 مساءً.</b> احذف النموذج ب واختصر الراحة. النوم أهم من نموذج إضافي.</p>':''}
+ <ol class="plan">${li}<li><b class="t">الصبح</b><div><b>ورقة الصباح</b> <span class="mut">20 دقيقة</span><br>فطور، ومراجعة القواعد فقط بدون شيء جديد. قلمان رصاص وممحاة وقلم أزرق.</div></li></ol></div>
+ <div class="band"><h2>قبل ما تعتمد عليها</h2><p>المحتوى مبني على قواعد Super Goal 3 للوحدات 1 إلى 6. الأسئلة من تأليفنا وليست أسئلة الوزارة. الكلمات مختارة حسب موضوع كل وحدة، فقارنها بقائمة Vocabulary في الكتاب، خصوصًا الوحدتين 5 و6.</p><p>توزيع الـ40 درجة تقريبي على نمط نماذج مركزية سابقة من مناطق أخرى.</p><button id="rs">مسح التقدم</button> <span id="rm" class="mut"></span></div>`);
+ on('next',next[1]);on('ma',()=>mock('A'));on('mb',()=>mock('B'));on('wr',writing);on('mo',morning);
+ document.getElementById('st').onchange=e=>{if(e.target.value){st.start=e.target.value;save();home()}};
+ let sure=0;on('rs',()=>{if(sure++){st={s:{},diag:0,start:null,mock:{},log:[]};save();home()}else document.getElementById('rm').textContent='اضغط مرة ثانية للتأكيد. سيُحذف كل شيء.'});
+ app.querySelectorAll('.sk').forEach(b=>b.onclick=()=>skill(b.dataset.k));
+}
+const weak=()=>KEYS.filter(k=>!full(k)).sort((a,b)=>pr(a)-pr(b))[0];
+const rule=k=>S[k].rule?`<div class="box"><p>${S[k].rule}</p><p class="en"><b>${S[k].ex}</b></p></div>`:'';
+const wl=i=>`<div class="w">${V[i].map(w=>`<div><b class="en">${w[0]}</b><span>${w[1]}</span></div>`).join('')}</div>`;
+function skill(k){
+ const s=S[k];
+ view(`<div class="band"><h1>${s.n}</h1>${rule(k)}${s.v!=null?wl(s.v):''}${k=='sp'?'<p>يظهر المعنى وأول حرف، واكتب الكلمة كاملة. الكلمات من قوائم الوحدات الست.</p>':''}${k=='rd'?'<p>اقرأ الأسئلة أولًا، ثم القطعة، ثم ارجع للسطر الذي فيه الجواب. لا تجاوب من الذاكرة.</p>':''}
+ <p class="mut">تكتمل المهارة بعد ${s.need} إجابات صحيحة متتالية.</p><div class="row"><button class="go" id="go">ابدأ التدريب</button>${back}</div></div>`);
+ on('go',()=>drill(k));on('home',home);
+}
+const pool=k=>{const s=S[k];return sh(s.qs?s.qs.slice(0,4):s.v!=null?V[s.v].map((w,i)=>vq(s.v,w,i%2)):k=='sp'?words.map(sq):[...RQ[0],...RQ[1]])};
+function drill(k){if(!k)return home();let q=pool(k);ask({title:S[k].n,k,next:()=>{if(!q.length)q=pool(k);return q.shift()},stop:()=>full(k),end:()=>doneDrill(k)})}
+function doneDrill(k){const w=weak();
+ view(`<div class="band"><h1>اكتملت: ${S[k].n}</h1><p>${w?`التالي: ${S[w].n}`:'كل المهارات مكتملة. حان وقت الاختبار التجريبي.'}</p><div class="row"><button class="go" id="go">${w?'كمّل':'اختبار تجريبي'}</button>${back}</div></div>`);
+ on('go',()=>w?skill(w):mock(st.mock.A?.w?'B':'A'));on('home',home)}
+function diag(){
+ const L=[...sh(G.map((_,i)=>S['g'+i].qs[0])),...V.map((v,i)=>vq(i,v[Math.random()*10|0],i%2)),...sh(words).slice(0,3).map(sq),...RQ[0]];let i=0;
+ const res={};
+ ask({title:'التشخيص',d:1,n:L.length,res,next:()=>L[i++],stop:()=>i>=L.length,end:()=>{
+  for(const k in res)mark(k,res[k].every(Boolean),1);
+  st.diag=1;save();const bad=Object.keys(res).filter(k=>!res[k].every(Boolean)),r=Object.values(res).flat().filter(Boolean).length;
+  view(`<div class="band"><h1>نتيجة التشخيص</h1><p><span class="big">${r}/${L.length}</span></p>${bad.length?`<h2>نبدأ من هنا</h2><p>${bad.map(k=>S[k].n).join('، ')}</p>`:'<p>ممتاز. باقي تأكيد كل مهارة بسؤال أو أكثر.</p>'}<div class="row"><button class="go" id="go">ابدأ بالأضعف</button>${back}</div></div>`);
+  on('go',()=>skill(weak()));on('home',home)}});
+}
+const qh=q=>(q.p!=null?`<div class="box en">${esc(R[q.p][0])}</div>`:'')+(q.t?`<p class="q">اكتب بالإنجليزية: ${q.q} <span class="en" style="display:inline-block">${q.h}</span></p>`:`<p class="q ${q.ar?'':'en'}">${esc(q.q)}</p>`);
+function ask(r){
+ let c=0;const step=()=>{const q=r.next();c++;
+  const O=q.t?0:sh(q.o);
+  view(`<div class="band"><div class="row" style="justify-content:space-between"><b>${r.title}</b><span>${r.d?`${c} من ${r.n}`:bub(r.k)}</span></div><br>${qh(q)}
+  <div id="os">${q.t?'<input type="text" id="ti" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="اكتب الكلمة"><br><br><button class="go" id="ck">تأكيد</button>':O.map((o,i)=>`<button class="o ${q.ao?'':'en'}" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="fb" aria-live="polite"></div><br><button id="home">خروج</button></div>`);
+  on('home',home);let did=0;
+  const chk=(v,el)=>{if(did)return;did=1;const ok=v.trim().toLowerCase()==q.a.toLowerCase();
+   app.querySelectorAll('.o').forEach(b=>{b.disabled=true;if(r.d)return;if(O[b.dataset.i]==q.a)b.classList.add('right');else if(b==el)b.classList.add('wrong')});
+   if(el)el.classList.add('sel');
+   const set=o=>{if(r.d)(r.res[q.k]??=[]).push(o);else mark(q.k,o)};
+   if(r.d){set(ok);r.stop()?r.end():step();return}
+   const old=st.s[q.k]||0;set(ok);
+   document.getElementById('fb').innerHTML=`<div class="box"><p><b>${ok?'صحيح':'غير صحيح. الجواب: '+`<span class="en">${esc(q.a)}</span>`}</b></p>${ok?'':S[q.k].rule?`<p>${S[q.k].rule}</p>`:''}</div><div class="row"><button class="go" id="nx">التالي</button>${ok?'<button id="gs">كنت أخمّن</button>':''}</div>`;
+   on('nx',()=>r.stop()?r.end():step());on('gs',()=>{st.s[q.k]=0;save();step()});document.getElementById('nx').focus()};
+  app.querySelectorAll('.o').forEach(b=>b.onclick=()=>{if(b.classList.contains('en')||q.ao)chk(O[b.dataset.i],b)});
+  const ti=document.getElementById('ti');if(ti){ti.focus();const f=()=>ti.value.trim()&&chk(ti.value);on('ck',f);ti.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();e.stopPropagation();f()}}}
+ };step()}
+
+function build(x){
+ const n=x=='A'?4:5,gs=sh(G.map((_,i)=>'g'+i)).sort((a,b)=>pr(a)-pr(b)).slice(0,14);
+ const vw=V.map((v,i)=>[i,sh(v)[0]]),sw=sh(words.filter(w=>!vw.some(z=>z[1]==w))).slice(0,6);
+ const Q=[...RQ[x=='A'?2:3],...sh(gs).map(k=>S[k].qs[n]),...vw.map(([i,w],j)=>vq(i,w,j%2)),...sw.map(sq)].map(q=>({...q,o:q.o&&sh(q.o)}));
+ return{Q,ans:{},txt:'',topic:Math.random()*W.length|0,t0:Date.now()}}
+function mock(x){
+ let m=st.mock[x];if(m&&m.done)return result(x);if(!m){m=st.mock[x]=build(x);save()}
+ const item=(q,i)=>`<div class="qq"><p class="q ${q.ar||q.t?'':'en'}">${q.t?`${i+1}. اكتب بالإنجليزية: ${q.q} <span class="en" style="display:inline-block">${q.h}</span>`:`${i+1}. ${esc(q.q)}`}</p>${q.t?`<input type="text" dir="ltr" id="m${i}" data-i="${i}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="إجابة ${i+1}" value="${esc(m.ans[i]||'')}">`:q.o.map((o,j)=>`<label class="o ${q.ao?'':'en'}"><input type="radio" name="m${i}" id="m${i}-${j}" data-i="${i}" value="${esc(o)}" ${m.ans[i]===o?'checked':''}>${esc(o)}</label>`).join('')}</div>`;
+ const sec=(t,a,b)=>`<h2 style="margin-top:36px">${t}</h2>${m.Q.slice(a,b).map((q,i)=>item(q,i+a)).join('')}`;
+ view(`<div class="band"><h1>النموذج ${x=='A'?'أ':'ب'}: 40 درجة</h1><p>بدون كتاب وبدون مساعدة. الإجابات محفوظة لو خرجت.</p><div class="row stick"><b>الوقت: <span id="tm" class="en" style="display:inline-block"></span></b><button id="home">خروج</button></div>
+ <h2 style="margin-top:28px">القطعة (8 درجات)</h2><div class="box en">${esc(R[m.Q[0].p][0])}</div>${m.Q.slice(0,8).map(item).join('')}${sec('القواعد (14 درجة)',8,22)}${sec('الكلمات (6 درجات)',22,28)}${sec('الإملاء (6 درجات)',28,34)}
+ <h2 style="margin-top:36px">الكتابة (6 درجات)</h2><p>اكتب فقرة من 60 كلمة على الأقل عن: <b>${W[m.topic][0]}</b></p><textarea id="tx" dir="ltr" spellcheck="false" aria-label="الفقرة"></textarea><p class="mut"><span id="wc"></span> كلمة</p><button class="go" id="sub">سلّم الورقة</button> <span id="sm"></span></div>`);
+ const tx=document.getElementById('tx'),c=()=>document.getElementById('wc').textContent=wc(tx.value);tx.value=m.txt;c();tx.oninput=()=>{m.txt=tx.value;c();save()};
+ app.querySelectorAll('[data-i]').forEach(e=>e.oninput=()=>{m.ans[e.dataset.i]=e.value;save()});
+ const T=()=>{const s=(Date.now()-m.t0)/1000|0;document.getElementById('tm').textContent=(s/60|0)+':'+two(s%60)};T();tick=setInterval(T,1000);
+ on('home',home);let warn=0;
+ on('sub',()=>{const e=m.Q.filter((q,i)=>!(m.ans[i]||'').trim()).length;if((e||wc(m.txt)<60)&&!warn++){document.getElementById('sm').textContent=`${e?e+' أسئلة بلا إجابة. ':''}${wc(m.txt)<60?'الفقرة أقل من 60 كلمة. ':''}اضغط مرة ثانية للتسليم.`;return}
+  m.auto=0;m.Q.forEach((q,i)=>{const ok=(m.ans[i]||'').trim().toLowerCase()==q.a.toLowerCase();m.auto+=ok;q.ok=ok});
+  for(const k of new Set(m.Q.map(q=>q.k))){const z=m.Q.filter(q=>q.k==k);if(z.some(q=>!q.ok))mark(k,false)}
+  m.done=1;m.at=Date.now();m.min=Math.round((m.at-m.t0)/6e4);save();result(x)});
+}
+function result(x){
+ const m=st.mock[x],bad=m.Q.filter(q=>!q.ok),w=m.w||m.d||Array(6).fill(false);
+ view(`<div class="band"><h1>نتيجة النموذج ${x=='A'?'أ':'ب'}</h1><p><span class="big" id="tt"></span></p><p id="vd"></p>
+ <h2>تصحيح الكتابة: ولي الأمر</h2><p>الموضوع: ${W[m.topic][0]}. عدد الكلمات: ${wc(m.txt)}</p><div class="box en" id="tx" style="white-space:pre-wrap"></div>
+ <p>ضع علامة على كل شرط تحقق، وكل علامة بدرجة:</p>${CH.map((c,i)=>`<label class="c"><input type="checkbox" id="w${i}" ${w[i]?'checked':''}>${c}</label>`).join('')}<button class="go" id="sv">اعتمد درجة الكتابة</button>
+ <h2 style="margin-top:36px">الأخطاء (${bad.length})</h2>${bad.map(q=>`<div class="qq"><p class="q ${q.ar||q.t?'':'en'}">${esc(q.q)}</p><p>إجابتك: <span class="en">${esc(m.ans[m.Q.indexOf(q)]||'فارغة')}</span><br><b>الصحيح: <span class="en">${esc(q.a)}</span></b></p>${S[q.k].rule?`<p class="mut">${S[q.k].rule}</p>`:''}</div>`).join('')||'<p>لا يوجد أخطاء.</p>'}
+ <br><div class="row">${bad.length?'<button class="go" id="fx">عالج الأخطاء</button>':''}${back}<button id="ag">أعد النموذج</button></div></div>`);
+ document.getElementById('tx').textContent=m.txt||'لم تُكتب فقرة.';
+ const up=()=>{const t=mtot(m);document.getElementById('tt').textContent=m.w?t+'/40':m.auto+'/34';document.getElementById('vd').textContent=(m.w?(t>=36?'وصل للهدف (36 أو أكثر).':'تحت الهدف 36. عالج الأخطاء ثم جرّب النموذج الآخر.'):'الدرجة قبل الكتابة. صححوا الفقرة لتظهر النتيجة من 40.')+` الوقت: ${m.min} دقيقة.`};up();
+ on('sv',()=>{m.w=CH.map((_,i)=>document.getElementById('w'+i).checked);save();up();scrollTo(0,0)});
+ on('fx',()=>skill(weak()));on('home',home);on('ag',()=>{delete st.mock[x];save();mock(x)});
+}
+function writing(){view(`<div class="band"><h1>الكتابة: 6 مواضيع جاهزة</h1><p>لا تحفظ حرفيًا. احفظ 3 جمل تصلح لأي موضوع، وغيّر الباقي لتفاصيلك.</p><div class="box"><h3>الخطة: 7 جمل تكفي 60 كلمة</h3><p>1 جملة افتتاح، 2–5 تفاصيل، 6 سبب بـ because، 7 ختام بـ I think.</p></div>${W.map(w=>`<div class="qq"><h2>${w[0]}</h2><p class="en">${esc(w[1])}</p></div>`).join('')}<h2 style="margin-top:28px">قبل التسليم</h2><ul>${CH.map(c=>`<li>${c}</li>`).join('')}</ul>${back}</div>`);on('home',home)}
+function morning(){view(`<div class="band"><h1>ورقة الصباح</h1><p>اقرأها مرة واحدة. أي قاعدة تتردد فيها، اقرأ مثالها بصوت عالٍ.</p>${G.map((g,i)=>`<div class="qq"><h3>${g[1]}</h3><p>${g[2]}</p><p class="en"><b>${g[3]}</b></p></div>`).join('')}<div class="box"><h3>داخل الاختبار</h3><p>اقرأ أسئلة القطعة قبل القطعة. ابدأ بالسهل، ولا تترك سؤالًا فارغًا. اترك 5 دقائق لمراجعة النقاط والحروف الكبيرة. في الاختيارات ابحث عن الكلمة المفتاح: yesterday، since، now، than.</p></div>${back}</div>`);on('home',home)}
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{if(d&&d.s&&Object.keys(d.s).length)st=d;home()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+/*T*/
+}
+</script>
+</html>
